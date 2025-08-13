@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Records</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Attendance Records</h1>
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Time of Entry</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% attendanceRecords.forEach(record => { %>
+                    <tr>
+                        <td><%= record.userId %></td>
+                        <td><%= record.name %></td>
+                        <td><%= record.time %></td>
+                        <td><%= record.date.toLocaleDateString() %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+        <a href="/user" class="btn btn-primary mt-3">Back to User Form</a>
+    </div>
+</body>
+</html>
